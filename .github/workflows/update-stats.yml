@@ -30,7 +30,7 @@ jobs:
 
       - name: Install renderer dependencies
         working-directory: renderer
-        run: npm ci --omit=dev
+        run: npm ci --omit=dev --ignore-scripts
 
       - name: Render stats SVG
         working-directory: renderer
