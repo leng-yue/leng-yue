@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Leng Yue's GitHub Stats, Rank: A+</title>
-        <desc id="descId">Total Stars Earned: 1565, Total Commits  (last year) : 38932, Total PRs: 187, Total Issues: 30, Contributed to (last year): 88</desc>
+        <desc id="descId">Total Stars Earned: 1565, Total Commits  (last year) : 38933, Total PRs: 187, Total Issues: 30, Contributed to (last year): 88</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
