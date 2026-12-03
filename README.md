@@ -17,4 +17,4 @@ Here are some ideas to get you started:
 - ⚡ Fun fact: ...
 -->
 
-<img src="https://github-readme-stats-seven-sage-72.vercel.app/api?username=leng-yue&count_private=true&show_icons=true&bg_color=30,e96443,904e95&title_color=fff&icon_color=fff&text_color=fff&card_width=400&line_height=27" />
+<img src="https://raw.githubusercontent.com/leng-yue/leng-yue/stats/stats.svg" alt="Leng Yue's GitHub Stats" />
