@@ -8,8 +8,8 @@
         role="img"
         aria-labelledby="descId"
       >
-        <title id="titleId">Leng Yue's GitHub Stats, Rank: A</title>
-        <desc id="descId">Total Stars Earned: 1565, Total Commits  (last year) : 66, Total PRs: 187, Total Issues: 30, Contributed to (last year): 88</desc>
+        <title id="titleId">Leng Yue's GitHub Stats, Rank: A+</title>
+        <desc id="descId">Total Stars Earned: 1565, Total Commits  (last year) : 38932, Total PRs: 187, Total Issues: 30, Contributed to (last year): 88</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 56.70386279110075;
+        stroke-dashoffset: 21.820632872621964;
       }
     }
   
@@ -153,7 +153,7 @@
         <g class="rank-text">
           
         <text x="-5" y="3" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="level-rank-icon">
-          A
+          A+
         </text>
       
         </g>
@@ -187,7 +187,7 @@
         x="219.01"
         y="12.5"
         data-testid="commits"
-      >66</text>
+      >38.9k</text>
     </g>
   </g><g transform="translate(0, 54)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
