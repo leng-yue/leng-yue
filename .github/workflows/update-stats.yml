@@ -16,21 +16,63 @@ jobs:
   update-stats:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch stats SVG
+      - name: Checkout github-readme-stats renderer
+        uses: actions/checkout@v4
+        with:
+          repository: leng-yue/github-readme-stats
+          token: ${{ secrets.STATS_PAT }}
+          path: renderer
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install renderer dependencies
+        working-directory: renderer
+        run: npm ci --omit=dev
+
+      - name: Render stats SVG
+        working-directory: renderer
+        env:
+          PAT_1: ${{ secrets.STATS_PAT }}
         run: |
-          BASE_URL="https://github-readme-stats-seven-sage-72.vercel.app/api?username=leng-yue&count_private=true&show_icons=true&bg_color=30,e96443,904e95&title_color=fff&icon_color=fff&text_color=fff&card_width=400&line_height=27"
-          for attempt in 1 2 3 4; do
-            URL="${BASE_URL}&_t=$(date +%s)_${attempt}"
-            if curl -fsSL --max-time 60 -o /tmp/stats.svg "$URL" \
-              && grep -q "<svg" /tmp/stats.svg \
-              && ! grep -qiE "Something went wrong|FUNCTION_INVOCATION_TIMEOUT" /tmp/stats.svg; then
-              exit 0
-            fi
-            echo "Attempt ${attempt} failed or returned error card; retrying..." >&2
-            sleep 5
-          done
-          echo "All attempts failed; aborting update." >&2
-          exit 1
+          node --input-type=module <<'EOF'
+          import fs from "node:fs";
+          import handler from "./api/index.js";
+
+          const query = {
+            username: "leng-yue",
+            count_private: "true",
+            show_icons: "true",
+            bg_color: "30,e96443,904e95",
+            title_color: "fff",
+            icon_color: "fff",
+            text_color: "fff",
+            card_width: "400",
+            line_height: "27",
+          };
+
+          for (let attempt = 1; attempt <= 3; attempt++) {
+            let body = "";
+            const res = {
+              setHeader() {},
+              send(data) {
+                body = String(data);
+                return data;
+              },
+            };
+            await handler({ query }, res);
+            if (body.includes("<svg") && !/Something went wrong/i.test(body)) {
+              fs.writeFileSync("/tmp/stats.svg", body, "utf8");
+              process.exit(0);
+            }
+            console.error(`Attempt ${attempt} returned error SVG; retrying...`);
+            await new Promise((r) => setTimeout(r, 5000));
+          }
+          console.error("All render attempts failed.");
+          process.exit(1);
+          EOF
 
       - name: Publish to stats branch
         env:
