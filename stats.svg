@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Leng Yue's GitHub Stats, Rank: A+</title>
-        <desc id="descId">Total Stars Earned: 1567, Total Commits  (last year) : 33508, Total PRs: 6207, Total Issues: 38, Contributed to (last year): 91</desc>
+        <desc id="descId">Total Stars Earned: 1567, Total Commits  (last year) : 33542, Total PRs: 6238, Total Issues: 38, Contributed to (last year): 91</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 10.072233877062262;
+        stroke-dashoffset: 10.072093277775025;
       }
     }
   
